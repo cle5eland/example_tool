@@ -1,0 +1,33 @@
+{
+  "name": "example_weather",
+  "version": "0.1.0",
+  "description": "A simple example MCP server providing a weather lookup tool.",
+  "servers": {
+    "local": {
+      "command": ["python", "server.py"]
+    }
+  },
+  "tools": {
+    "get_weather": {
+      "description": "Get weather data for a given city.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "location": {
+            "type": "string",
+            "description": "City name to get weather for."
+          }
+        },
+        "required": ["location"]
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "location": { "type": "string" },
+          "temp": { "type": "number" },
+          "conditions": { "type": "string" }
+        }
+      }
+    }
+  }
+}
